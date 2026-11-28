@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What in the World, Keeper?</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #f4f1e9;
+      color: #263449;
+    }
+
+    header {
+      background: #172b42;
+      color: white;
+      text-align: center;
+      padding: 42px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.3rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      margin-bottom: 0;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      background: #d9d5c9;
+    }
+
+    nav button {
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 16px;
+      background: #f8f6f0;
+      color: #263449;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background: #314c69;
+      color: white;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      display: none;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+
+    section.active { display: block; }
+
+    h2 { color: #314c69; }
+
+    .welcome {
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .notice {
+      background: #edf1f4;
+      padding: 18px;
+      border-left: 4px solid #54718e;
+      border-radius: 5px;
+      margin-top: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #586477;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      section { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>What in the World, Keeper?</h1>
+    <p>Gather the clues. Share the theories. Solve the mysteries.</p>
+  </header>
+
+  <nav>
+    <button class="active" onclick="showPage('home', this)">Home</button>
+    <button onclick="showPage('theories', this)">Theories</button>
+    <button onclick="showPage('questions', this)">Questions & Discussions</button>
+    <button onclick="showPage('clues', this)">Clue Archive</button>
+  </nav>
+
+  <main>
+    <section id="home" class="active">
+      <h2>Welcome, Keeper!</h2>
+      <p class="welcome">
+        Welcome to What in the World, Keeper? This is a place where all
+        Keeper fans can come together and gather all of the clues
+        they've picked up and theories they've formed. And then,
+        maybe, just maybe, solve, not just the Foster mysteries,
+        but all of the Keeper mysteries.
+      </p>
+      <div class="notice">
+        <strong>No accounts. No fees. Just mysteries to solve.</strong>
+        <p>Every clue could matter. Every theory could bring us closer
+        to an answer. Let's investigate!</p>
+      </div>
+    </section>
+
+    <section id="theories">
+      <h2>Theories</h2>
+      <p>What have you figured out? Share your theories, explain your
+      reasoning, and show everyone the clues that support your ideas.</p>
+      <div class="notice">
+        Theory posts and replies will appear here.
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions: Debate, Theorize, and Solve</h2>
+      <p>Have a question? Want to debate a possibility or continue
+      investigating with other Keepers? This is the place!</p>
+      <div class="notice">
+        Questions and group discussions will appear here.
+      </div>
+    </section>
+
+    <section id="clues">
+      <h2>Clue Archive</h2>
+      <p>A collection of clues, evidence, and details that might help
+      us unravel the mysteries of the Lost Cities.</p>
+      <div class="notice">
+        The community clue collection will appear here.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    What in the World, Keeper? · A community of mystery-solvers
+  </footer>
+
+  <script>
+    function showPage(pageId, button) {
+      document.querySelectorAll('main section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('nav button').forEach(navButton => {
+        navButton.classList.remove('active');
+      });
+
+      button.classList.add('active');
+    }
+  </script>
+</body>
+</html>
