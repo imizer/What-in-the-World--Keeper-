@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit a Clue</title>
+
+<style>
+body {
+  font-family: Georgia, serif;
+  background: #f7f4ed;
+  color: #393329;
+  margin: 0;
+  padding: 25px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 0 auto;
+  background: white;
+  padding: 28px;
+  border: 1px solid #d8cdb8;
+  border-radius: 8px;
+}
+
+h1 {
+  text-align: center;
+  color: #725b36;
+}
+
+label {
+  display: block;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #c9bea9;
+  border-radius: 4px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 22px;
+  padding: 12px 22px;
+  background: #725b36;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#message {
+  margin-top: 20px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#editCode {
+  background: #f2eee5;
+  padding: 12px;
+  border: 1px solid #d8cdb8;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Submit a Clue</h1>
+
+<p>Share what you've discovered in the Lost Cities with the Keeper community!</p>
+
+<form id="clueForm">
+
+<label for="title">Clue Title</label>
+<input id="title" type="text" maxlength="120" required>
+
+<label for="bookNumber">Book Number</label>
+<input id="bookNumber" type="number" min="1" step="1" required>
+
+<label for="scene">Scene</label>
+<input id="scene" type="text" required>
+
+<label for="clueText">Clue Description</label>
+<textarea id="clueText" maxlength="5000" required></textarea>
+
+<label for="authorName">Contributor's Name</label>
+<input id="authorName" type="text" maxlength="40" required>
+
+<button id="submitButton" type="submit">Submit a Clue</button>
+
+</form>
+
+<div id="message" role="status"></div>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://fchcdandezygrulnpgql.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pZaRbEXObR5Ub79NB4brog_PX2MvHV_";
+
+const form = document.getElementById("clueForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  submitButton.disabled = true;
+  message.textContent = "Submitting your clue...";
+
+  const clue = {
+    action: "submit",
+    title: document.getElementById("title").value,
+    bookNumber: Number(document.getElementById("bookNumber").value),
+    scene: document.getElementById("scene").value,
+    clueText: document.getElementById("clueText").value,
+    authorName: document.getElementById("authorName").value
+  };
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/clue-manager",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        },
+        body: JSON.stringify(clue)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "The clue could not be submitted.");
+    }
+
+    form.reset();
+
+    message.innerHTML = "";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Your clue has been submitted!";
+
+    const explanation = document.createElement("p");
+    explanation.textContent =
+      "Save this private edit code somewhere safe. You'll need it if you ever want to edit your clue.";
+
+    const code = document.createElement("p");
+    code.id = "editCode";
+    code.textContent = result.editCode;
+
+    const copyButton = document.createElement("button");
+    copyButton.type = "button";
+    copyButton.textContent = "Copy Edit Code";
+
+    copyButton.addEventListener("click", async function() {
+      try {
+        await navigator.clipboard.writeText(result.editCode);
+        copyButton.textContent = "Copied!";
+      } catch {
+        copyButton.textContent = "Select the code above to copy it";
+      }
+    });
+
+    message.append(heading, explanation, code, copyButton);
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+
+  submitButton.disabled = false;
+});
+</script>
+
+</body>
+</html>
