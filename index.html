@@ -149,9 +149,9 @@
       <p>A collection of clues, evidence, and details that might help
       us unravel the mysteries of the Lost Cities. Each clue will have information about
       where it was found and in which book.</p>
-      <div class="notice">
-        The community clue collection will appear here.
-      </div>
+      <div id="clue-list" class="notice">
+  Loading clues...
+</div>
     </section>
   </main>
 
@@ -174,5 +174,62 @@
       button.classList.add('active');
     }
   </script>
+  <script>
+const SUPABASE_URL = "https://fchcdandezygrulnpgql.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pZaRbEXObR5Ub79NB4brog_PX2MvHV_";
+
+async function loadClues() {
+  const clueList = document.getElementById("clue-list");
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/clues?select=*&order=created_at.desc`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load clues.");
+    }
+
+    const clues = await response.json();
+    clueList.replaceChildren();
+
+    if (clues.length === 0) {
+      clueList.textContent = "No clues on the shelves yet!";
+      return;
+    }
+
+    clues.forEach(clue => {
+      const entry = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = clue.title;
+
+      const details = document.createElement("p");
+      details.textContent =
+        `Book ${clue.book_number} · ${clue.scene}`;
+
+      const description = document.createElement("p");
+      description.textContent = clue.clue_text;
+
+      const author = document.createElement("p");
+      author.textContent = `Contributed by: ${clue.author_name}`;
+
+      entry.append(title, details, description, author);
+      clueList.appendChild(entry);
+    });
+
+  } catch (error) {
+    clueList.textContent = "We couldn't load the clues. Please try again later.";
+    console.error(error);
+  }
+}
+
+loadClues();
+</script>
 </body>
 </html>
