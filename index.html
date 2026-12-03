@@ -5,30 +5,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What in the World, Keeper?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: Georgia, serif;
+      font-family: "EB Garamond", Georgia, serif;
       background: #f4f1e9;
       color: #263449;
+      font-size: 19px;
     }
 
+    /* CASTLE HEADER */
+
     header {
-      background: #172b42;
+      background:
+        linear-gradient(rgba(15, 25, 38, 0.18), rgba(15, 25, 38, 0.28)),
+        url("castle.webp");
+      background-size: cover;
+      background-position: center 48%;
       color: white;
       text-align: center;
-      padding: 42px 20px;
+      padding: 65px 20px;
+      text-shadow: 0 2px 5px #0009;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
 
     header h1 {
       margin: 0;
+      font-family: "Merriweather", Georgia, serif;
       font-size: 2.3rem;
     }
 
     header p {
-      font-size: 1.05rem;
+      font-size: 1.2rem;
       margin-bottom: 0;
     }
 
@@ -47,7 +66,8 @@
       padding: 11px 16px;
       background: #f8f6f0;
       color: #263449;
-      font-size: 1rem;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.15rem;
       cursor: pointer;
     }
 
@@ -63,7 +83,7 @@
       padding: 0 20px;
     }
 
-    section {
+    section.page {
       display: none;
       background: white;
       padding: 30px;
@@ -71,9 +91,22 @@
       box-shadow: 0 3px 12px #00000012;
     }
 
-    section.active { display: block; }
+    section.page.active {
+      display: block;
+    }
+
+    h2, h3 {
+      font-family: "Merriweather", Georgia, serif;
+    }
 
     h2 { color: #314c69; }
+
+    h3 {
+      color: #314c69;
+      font-size: 1.2rem;
+    }
+
+    p { line-height: 1.65; }
 
     .welcome {
       font-size: 1.15rem;
@@ -88,6 +121,115 @@
       margin-top: 24px;
     }
 
+    .action-button {
+      display: inline-block;
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 17px;
+      margin: 8px 5px 8px 0;
+      background: #314c69;
+      color: white;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.1rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-button:hover {
+      background: #172b42;
+    }
+
+    .secondary-button {
+      background: #d9d5c9;
+      color: #263449;
+    }
+
+    .secondary-button:hover {
+      background: #c5c0b3;
+    }
+
+    .post {
+      background: #faf9f5;
+      border: 1px solid #d9d5c9;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .post h3 {
+      margin-top: 0;
+    }
+
+    .post-meta {
+      color: #687080;
+      font-size: 1rem;
+    }
+
+    .post-content {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .reply {
+      background: #edf1f4;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .reply-area,
+    .report-area,
+    .edit-area,
+    .answer-area {
+      border-top: 1px solid #d9d5c9;
+      margin-top: 18px;
+      padding-top: 12px;
+    }
+
+    .library-picture {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 8px;
+      margin: 24px auto;
+    }
+
+    input,
+    textarea,
+    select {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      margin: 7px 0 14px;
+      border: 1px solid #b9b5aa;
+      border-radius: 5px;
+      background: white;
+      color: #263449;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.1rem;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+    }
+
+    .small-message {
+      color: #586477;
+      font-size: 1rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
     footer {
       text-align: center;
       padding: 25px;
@@ -95,13 +237,20 @@
     }
 
     @media (max-width: 600px) {
+      header {
+        min-height: 230px;
+        padding: 45px 15px;
+      }
+
       header h1 { font-size: 1.8rem; }
-      section { padding: 20px; }
+
+      section.page { padding: 20px; }
     }
   </style>
 </head>
 
 <body>
+
   <header>
     <h1>What in the World, Keeper?</h1>
     <p>Gather the clues. Share the theories. Solve the mysteries.</p>
@@ -110,126 +259,739 @@
   <nav>
     <button class="active" onclick="showPage('home', this)">Home</button>
     <button onclick="showPage('theories', this)">Theories</button>
-   
-    <button onclick="showPage('clues', this)">Clue Library</button>
+    <button onclick="showPage('questions', this)">Question Library</button>
   </nav>
 
   <main>
-    <section id="home" class="active">
+
+    <!-- HOME -->
+
+    <section id="home" class="page active">
       <h2>Welcome, Keeper fans!</h2>
+
       <p class="welcome">
         Welcome to What in the World, Keeper? This is a place where all
         Keeper fans can come together and gather all of the clues
         they've picked up and theories they've formed. And then,
         maybe, just maybe, solve, not just the Foster mysteries,
-        but all of the Keeper mysteries. 
+        but all of the Keeper mysteries.
       </p>
+
       <div class="notice">
         <strong>No accounts. No fees. Just mysteries to solve.</strong>
-        <p>Every clue could matter. Every theory could bring us closer
-        to an answer. Let's investigate!</p>
+        <p>
+          Every clue could matter. Every theory could bring us closer
+          to an answer. Let's investigate!
+        </p>
       </div>
     </section>
 
-    <section id="theories">
+
+    <!-- THEORIES -->
+
+    <section id="theories" class="page">
       <h2>Theories</h2>
-      <p>What have you figured out? Share your theories, explain your
-      reasoning, and show everyone the clues that support your ideas. Fans
-      are also able to submit and reply to theories. Theories will also include 
-      what book it was from to avoid spoiling any books fans may have not read.</p>
-      <div class="notice">
-        Theory posts and replies will appear here.
+
+      <p>
+        What have you figured out? Share your theories, explain your
+        reasoning, and show everyone the clues that support your ideas.
+        Fans can submit theories, browse theories, and reply to them.
+      </p>
+
+      <p>
+        Theories include information about which book they come from
+        so fans can avoid spoilers from books they haven't read yet.
+      </p>
+
+      <a class="action-button" href="submit-theory.html">
+        Submit a Theory
+      </a>
+
+      <div id="theory-list" class="notice">
+        Loading theories...
       </div>
     </section>
 
-    
 
-    <section id="clues">
-      <h2>Clue Library</h2>
-      <p>A collection of clues, evidence, and details that might help
-      us unravel the mysteries of the Lost Cities. Each clue will have information about
-      where it was found and in which book.</p>
-      <div id="clue-list" class="notice">
-  Loading clues...
-</div>
+    <!-- QUESTION LIBRARY -->
+
+    <section id="questions" class="page">
+      <h2>Question Library</h2>
+
+      <p>
+        What have you been wondering about? What doesn't quite add up?
+        What mysteries have you noticed while reading?
+      </p>
+
+      <p>
+        Submit your questions and add them to The Questions Shelves.
+        Fans can browse the questions and connect them to theories
+        that might answer them.
+      </p>
+
+      <img
+        class="library-picture"
+        src="library.webp"
+        alt="A grand library filled with bookshelves and a fireplace"
+      >
+
+      <a class="action-button" href="forms.html">
+        Submit a Mystery
+      </a>
+
+      <h3>The Questions Shelves</h3>
+
+      <div id="question-list" class="notice">
+        Loading questions...
+      </div>
     </section>
+
   </main>
 
   <footer>
     What in the World, Keeper? · A community of mystery-solvers
   </footer>
 
+
   <script>
+    const SUPABASE_URL =
+      "https://fchcdandezygrulnpgql.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_pZaRbEXObR5Ub79NB4brog_PX2MvHV_";
+
+
+    // Switch between pages
+
     function showPage(pageId, button) {
-      document.querySelectorAll('main section').forEach(section => {
-        section.classList.remove('active');
+      document.querySelectorAll("main section.page").forEach(section => {
+        section.classList.remove("active");
       });
 
-      document.getElementById(pageId).classList.add('active');
+      document.getElementById(pageId).classList.add("active");
 
-      document.querySelectorAll('nav button').forEach(navButton => {
-        navButton.classList.remove('active');
+      document.querySelectorAll("nav button").forEach(navButton => {
+        navButton.classList.remove("active");
       });
 
-      button.classList.add('active');
-    }
-  </script>
-  <script>
-const SUPABASE_URL = "https://fchcdandezygrulnpgql.supabase.co";
-const SUPABASE_KEY = "sb_publishable_pZaRbEXObR5Ub79NB4brog_PX2MvHV_";
+      if (button) {
+        button.classList.add("active");
+      } else {
+        const matchingButton = [...document.querySelectorAll("nav button")]
+          .find(item => item.getAttribute("onclick")?.includes(pageId));
 
-async function loadClues() {
-  const clueList = document.getElementById("clue-list");
-
-  try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/clues?select=*&order=created_at.desc`,
-      {
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`
-        }
+        if (matchingButton) matchingButton.classList.add("active");
       }
-    );
 
-    if (!response.ok) {
-      throw new Error("Could not load clues.");
+      if (pageId === "theories") loadTheories();
+      if (pageId === "questions") loadQuestions();
+
+      window.scrollTo(0, 0);
     }
 
-    const clues = await response.json();
-    clueList.replaceChildren();
 
-    if (clues.length === 0) {
-      clueList.textContent = "No clues on the shelves yet!";
-      return;
+    // Safely display text from the database
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
     }
 
-    clues.forEach(clue => {
-      const entry = document.createElement("div");
-      const title = document.createElement("h3");
-      title.textContent = clue.title;
 
-      const details = document.createElement("p");
-      details.textContent =
-        `Book ${clue.book_number} · ${clue.scene}`;
+    // Supabase request helper
 
-      const description = document.createElement("p");
-      description.textContent = clue.clue_text;
+    async function supabaseRequest(path, options = {}) {
+      const response = await fetch(SUPABASE_URL + path, {
+        ...options,
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation",
+          ...(options.headers || {})
+        }
+      });
 
-      const author = document.createElement("p");
-      author.textContent = `Contributed by: ${clue.author_name}`;
+      const result = await response.json().catch(() => null);
 
-      entry.append(title, details, description, author);
-      clueList.appendChild(entry);
-    });
+      if (!response.ok) {
+        throw new Error(
+          result?.message ||
+          result?.details ||
+          "The request could not be completed."
+        );
+      }
 
-  } catch (error) {
-    clueList.textContent = "We couldn't load the clues. Please try again later.";
-    console.error(error);
-  }
-}
+      return result;
+    }
 
-loadClues();
-</script>
+
+    // Call the community manager Edge Function.
+    // This function will be set up in Supabase later.
+
+    async function communityAction(action, data) {
+      return supabaseRequest("/functions/v1/community-manager", {
+        method: "POST",
+        body: JSON.stringify({
+          action,
+          ...data
+        })
+      });
+    }
+
+
+    // Load theories
+
+    async function loadTheories() {
+      const container = document.getElementById("theory-list");
+      container.textContent = "Loading theories...";
+
+      try {
+        const theories = await supabaseRequest(
+          "/rest/v1/theories?select=*&status=eq.published&order=created_at.desc"
+        );
+
+        container.replaceChildren();
+
+        if (!theories || theories.length === 0) {
+          container.textContent =
+            "No theories have been submitted yet. Be the first!";
+          return;
+        }
+
+        theories.forEach(theory => {
+          const entry = document.createElement("article");
+          entry.className = "post";
+          entry.id = "theory-" + theory.id;
+
+          entry.innerHTML = `
+            <h3>${escapeHTML(theory.title)}</h3>
+
+            <p class="post-meta">
+              Submitted by ${escapeHTML(theory.author_name || "Anonymous")}
+            </p>
+
+            <p class="post-content">
+              ${escapeHTML(theory.explanation)}
+            </p>
+
+            ${theory.evidence ? `
+              <h3>Evidence</h3>
+              <p class="post-content">${escapeHTML(theory.evidence)}</p>
+            ` : ""}
+
+            ${theory.spoilers ? `
+              <p class="small-message">
+                Spoilers: ${escapeHTML(theory.spoilers)}
+              </p>
+            ` : ""}
+
+            <div id="replies-${escapeHTML(theory.id)}">
+              Loading replies...
+            </div>
+
+            <div class="reply-area">
+              <h3>Reply to this Theory</h3>
+
+              <form onsubmit="submitReply(event, '${escapeHTML(theory.id)}')">
+                <label>Your Name</label>
+                <input name="authorName" maxlength="40" required>
+
+                <label>Your Reply</label>
+                <textarea name="body" maxlength="5000" required></textarea>
+
+                <button class="action-button" type="submit">
+                  Submit Reply
+                </button>
+              </form>
+            </div>
+
+            <div class="edit-area">
+              <button class="action-button secondary-button"
+                onclick="toggleArea('edit-theory-${escapeHTML(theory.id)}')">
+                Edit Your Theory
+              </button>
+
+              <div id="edit-theory-${escapeHTML(theory.id)}" class="hidden">
+                ${theoryEditForm(theory)}
+              </div>
+            </div>
+
+            <div class="report-area">
+              <button class="action-button secondary-button"
+                onclick="toggleArea('report-theory-${escapeHTML(theory.id)}')">
+                Report this Theory
+              </button>
+
+              <div id="report-theory-${escapeHTML(theory.id)}" class="hidden">
+                ${reportForm("theory", theory.id)}
+              </div>
+            </div>
+          `;
+
+          container.appendChild(entry);
+          loadReplies(theory.id);
+        });
+
+      } catch (error) {
+        container.textContent =
+          "We couldn't load the theories. Please try again later.";
+        console.error(error);
+      }
+    }
+
+
+    // Load replies to a theory
+
+    async function loadReplies(theoryId) {
+      const container = document.getElementById("replies-" + theoryId);
+      if (!container) return;
+
+      try {
+        const replies = await supabaseRequest(
+          "/rest/v1/replies?select=*&theory_id=eq." +
+          encodeURIComponent(theoryId) +
+          "&status=eq.published&order=created_at.asc"
+        );
+
+        container.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Replies";
+        container.appendChild(heading);
+
+        if (!replies || replies.length === 0) {
+          const empty = document.createElement("p");
+          empty.textContent = "No replies yet.";
+          container.appendChild(empty);
+          return;
+        }
+
+        replies.forEach(reply => {
+          const item = document.createElement("div");
+          item.className = "reply";
+
+          item.innerHTML = `
+            <p class="post-meta">
+              ${escapeHTML(reply.author_name || "Anonymous")}
+            </p>
+
+            <p class="post-content">${escapeHTML(reply.body)}</p>
+
+            <button class="action-button secondary-button"
+              onclick="toggleArea('report-reply-${escapeHTML(reply.id)}')">
+              Report Reply
+            </button>
+
+            <div id="report-reply-${escapeHTML(reply.id)}" class="hidden">
+              ${reportForm("reply", reply.id)}
+            </div>
+          `;
+
+          container.appendChild(item);
+        });
+
+      } catch (error) {
+        container.textContent = "Replies couldn't be loaded.";
+        console.error(error);
+      }
+    }
+
+
+    // Submit a reply
+
+    async function submitReply(event, theoryId) {
+      event.preventDefault();
+
+      const form = event.target;
+      const authorName = form.elements.authorName.value.trim();
+      const body = form.elements.body.value.trim();
+
+      if (!authorName || !body) return;
+
+      try {
+        await supabaseRequest("/rest/v1/replies", {
+          method: "POST",
+          body: JSON.stringify({
+            theory_id: theoryId,
+            author_name: authorName,
+            body,
+            status: "published"
+          })
+        });
+
+        form.reset();
+        await loadReplies(theoryId);
+        alert("Your reply has been submitted!");
+
+      } catch (error) {
+        alert("Your reply couldn't be submitted. Please try again.");
+        console.error(error);
+      }
+    }
+
+
+    // Create a theory edit form
+
+    function theoryEditForm(theory) {
+      return `
+        <form onsubmit="editTheory(event, '${escapeHTML(theory.id)}')">
+          <p class="small-message">
+            Enter the private edit code you received when you submitted this theory.
+          </p>
+
+          <label>Private Edit Code</label>
+          <input name="editCode" required>
+
+          <label>Updated Theory Title</label>
+          <input name="title" maxlength="120"
+            value="${escapeHTML(theory.title)}" required>
+
+          <label>Updated Explanation</label>
+          <textarea name="explanation" maxlength="5000" required>${escapeHTML(theory.explanation)}</textarea>
+
+          <label>Evidence</label>
+          <textarea name="evidence" maxlength="5000">${escapeHTML(theory.evidence || "")}</textarea>
+
+          <label>Book Spoilers</label>
+          <input name="spoilers" value="${escapeHTML(theory.spoilers || "")}">
+
+          <button class="action-button" type="submit">
+            Save Changes
+          </button>
+        </form>
+      `;
+    }
+
+
+    // Edit a theory using its private edit code
+
+    async function editTheory(event, theoryId) {
+      event.preventDefault();
+
+      const form = event.target;
+
+      try {
+        await communityAction("edit_theory", {
+          theoryId,
+          editCode: form.elements.editCode.value.trim(),
+          title: form.elements.title.value.trim(),
+          explanation: form.elements.explanation.value.trim(),
+          evidence: form.elements.evidence.value.trim(),
+          spoilers: form.elements.spoilers.value.trim()
+        });
+
+        alert("Your theory has been updated!");
+        loadTheories();
+
+      } catch (error) {
+        alert("Your theory couldn't be updated. Please check your edit code and try again.");
+        console.error(error);
+      }
+    }
+
+
+    // Load questions
+
+    async function loadQuestions() {
+      const container = document.getElementById("question-list");
+      container.textContent = "Loading questions...";
+
+      try {
+        const questions = await supabaseRequest(
+          "/rest/v1/questions?select=*&status=eq.published&order=created_at.desc"
+        );
+
+        const theories = await supabaseRequest(
+          "/rest/v1/theories?select=id,title&status=eq.published&order=created_at.desc"
+        );
+
+        container.replaceChildren();
+
+        if (!questions || questions.length === 0) {
+          container.textContent =
+            "The Questions Shelves are empty for now. Add the first mystery!";
+          return;
+        }
+
+        questions.forEach(question => {
+          const entry = document.createElement("article");
+          entry.className = "post";
+
+          const linkedTheoryId = question.answered_theory_id;
+
+          const linkedTheory = theories.find(
+            theory => String(theory.id) === String(linkedTheoryId)
+          );
+
+          entry.innerHTML = `
+            <h3>${escapeHTML(question.question)}</h3>
+
+            <p class="post-meta">
+              Submitted by ${escapeHTML(question.author_name || "Anonymous")}
+            </p>
+
+            ${question.spoilers ? `
+              <p class="small-message">
+                Spoilers: ${escapeHTML(question.spoilers)}
+              </p>
+            ` : ""}
+
+            ${linkedTheory ? `
+              <button class="action-button"
+                onclick="openAnswer('${escapeHTML(linkedTheory.id)}')">
+                Answered!
+              </button>
+              <p class="small-message">
+                Connected theory: ${escapeHTML(linkedTheory.title)}
+              </p>
+            ` : `
+              <button class="action-button"
+                onclick="toggleArea('answer-question-${escapeHTML(question.id)}')">
+                Answered!
+              </button>
+
+              <div id="answer-question-${escapeHTML(question.id)}"
+                class="answer-area hidden">
+                ${answerForm(question, theories)}
+              </div>
+            `}
+
+            <div class="edit-area">
+              <button class="action-button secondary-button"
+                onclick="toggleArea('edit-question-${escapeHTML(question.id)}')">
+                Edit Your Question
+              </button>
+
+              <div id="edit-question-${escapeHTML(question.id)}" class="hidden">
+                ${questionEditForm(question)}
+              </div>
+            </div>
+
+            <div class="report-area">
+              <button class="action-button secondary-button"
+                onclick="toggleArea('report-question-${escapeHTML(question.id)}')">
+                Report this Mystery
+              </button>
+
+              <div id="report-question-${escapeHTML(question.id)}" class="hidden">
+                ${reportForm("question", question.id)}
+              </div>
+            </div>
+          `;
+
+          container.appendChild(entry);
+        });
+
+      } catch (error) {
+        container.textContent =
+          "We couldn't load the questions. Please try again later.";
+        console.error(error);
+      }
+    }
+
+
+    // Choose the theory that answers a question
+
+    function answerForm(question, theories) {
+      if (!theories || theories.length === 0) {
+        return "<p>No theories have been submitted yet.</p>";
+      }
+
+      return `
+        <form onsubmit="connectAnswer(event, '${escapeHTML(question.id)}')">
+          <p>
+            Choose the theory that you think answers this mystery.
+          </p>
+
+          <label>Your Theory</label>
+
+          <select name="theoryId" required>
+            <option value="">Choose a theory</option>
+            ${theories.map(theory => `
+              <option value="${escapeHTML(theory.id)}">
+                ${escapeHTML(theory.title)}
+              </option>
+            `).join("")}
+          </select>
+
+          <button class="action-button" type="submit">
+            Connect Answer
+          </button>
+        </form>
+      `;
+    }
+
+
+    // Connect a question to the theory that answers it
+
+    async function connectAnswer(event, questionId) {
+      event.preventDefault();
+
+      const theoryId = event.target.elements.theoryId.value;
+
+      try {
+        await communityAction("link_answer", {
+          questionId,
+          theoryId
+        });
+
+        alert("The answer has been connected to this mystery!");
+        loadQuestions();
+
+      } catch (error) {
+        alert("The answer couldn't be connected yet. This feature needs the Supabase setup.");
+        console.error(error);
+      }
+    }
+
+
+    // Open the theory that answers a question
+
+    function openAnswer(theoryId) {
+      showPage("theories");
+
+      setTimeout(() => {
+        const theory = document.getElementById("theory-" + theoryId);
+
+        if (theory) {
+          theory.scrollIntoView({ behavior: "smooth" });
+        } else {
+          alert("The theory answering this mystery couldn't be found.");
+        }
+      }, 500);
+    }
+
+
+    // Create a question edit form
+
+    function questionEditForm(question) {
+      return `
+        <form onsubmit="editQuestion(event, '${escapeHTML(question.id)}')">
+          <p class="small-message">
+            Enter the private edit code you received when you submitted this mystery.
+          </p>
+
+          <label>Private Edit Code</label>
+          <input name="editCode" required>
+
+          <label>Updated Question</label>
+          <textarea name="question" maxlength="5000" required>${escapeHTML(question.question)}</textarea>
+
+          <label>Book Spoilers</label>
+          <input name="spoilers" value="${escapeHTML(question.spoilers || "")}">
+
+          <button class="action-button" type="submit">
+            Save Changes
+          </button>
+        </form>
+      `;
+    }
+
+
+    // Edit a question using its private edit code
+
+    async function editQuestion(event, questionId) {
+      event.preventDefault();
+
+      const form = event.target;
+
+      try {
+        await communityAction("edit_question", {
+          questionId,
+          editCode: form.elements.editCode.value.trim(),
+          question: form.elements.question.value.trim(),
+          spoilers: form.elements.spoilers.value.trim()
+        });
+
+        alert("Your question has been updated!");
+        loadQuestions();
+
+      } catch (error) {
+        alert("Your question couldn't be updated. Please check your edit code and try again.");
+        console.error(error);
+      }
+    }
+
+
+    // Create a report form
+
+    function reportForm(targetType, targetId) {
+      return `
+        <form onsubmit="submitReport(event, '${targetType}', '${escapeHTML(targetId)}')">
+
+          <label>Reason for reporting</label>
+
+          <select name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="Mean or impolite behavior">Mean or impolite behavior</option>
+            <option value="Inappropriate content">Inappropriate content</option>
+            <option value="Spam">Spam</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label>Additional details (optional)</label>
+          <textarea name="details" maxlength="2000"></textarea>
+
+          <button class="action-button" type="submit">
+            Submit Report
+          </button>
+        </form>
+      `;
+    }
+
+
+    // Submit a report
+
+    async function submitReport(event, targetType, targetId) {
+      event.preventDefault();
+
+      const form = event.target;
+
+      try {
+        await supabaseRequest("/rest/v1/reports", {
+          method: "POST",
+          body: JSON.stringify({
+            target_type: targetType,
+            target_id: String(targetId),
+            reason: form.elements.reason.value,
+            details: form.elements.details.value.trim(),
+            status: "new"
+          })
+        });
+
+        form.reset();
+        alert("Your report has been submitted. Thank you.");
+
+      } catch (error) {
+        alert("Your report couldn't be submitted. Please try again.");
+        console.error(error);
+      }
+    }
+
+
+    // Show and hide forms
+
+    function toggleArea(id) {
+      const area = document.getElementById(id);
+
+      if (area) {
+        area.classList.toggle("hidden");
+      }
+    }
+
+
+    // Load the website's lists
+
+    loadTheories();
+    loadQuestions();
+
+  </script>
+
 </body>
 </html>
