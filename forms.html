@@ -189,12 +189,6 @@
         can investigate it, too!
       </p>
 
-      <div class="notice">
-        <strong>A note about spoilers:</strong>
-        Please include the book and scene where your question
-        comes from. This helps other fans avoid spoilers.
-      </div>
-
       <form id="questionForm">
 
         <label for="title">Question Title</label>
@@ -204,25 +198,6 @@
           maxlength="120"
           required
           placeholder="Give your mystery a title"
-        >
-
-        <label for="bookNumber">Book Number</label>
-        <input
-          type="number"
-          id="bookNumber"
-          min="1"
-          step="1"
-          required
-          placeholder="Which book?"
-        >
-
-        <label for="scene">Scene</label>
-        <input
-          type="text"
-          id="scene"
-          maxlength="200"
-          required
-          placeholder="Where does this question come from?"
         >
 
         <label for="question">Your Question</label>
@@ -298,18 +273,11 @@
       event.preventDefault();
 
       const title = document.getElementById("title").value.trim();
-      const bookNumber = Number(
-        document.getElementById("bookNumber").value
-      );
-      const scene = document.getElementById("scene").value.trim();
       const question = document.getElementById("question").value.trim();
       const authorName = document.getElementById("authorName").value.trim();
 
       if (
         !title ||
-        !Number.isInteger(bookNumber) ||
-        bookNumber < 1 ||
-        !scene ||
         !question ||
         !authorName
       ) {
@@ -335,8 +303,6 @@
             body: JSON.stringify({
               action: "submit_question",
               title,
-              bookNumber,
-              scene,
               question,
               authorName
             })
@@ -347,7 +313,9 @@
 
         if (!response.ok || !result.success) {
           throw new Error(
-            result.message || "Your mystery could not be submitted."
+            result.error ||
+            result.message ||
+            "Your mystery could not be submitted."
           );
         }
 
@@ -393,6 +361,3 @@
 </body>
 </html>
 
-
-</body>
-</html>
