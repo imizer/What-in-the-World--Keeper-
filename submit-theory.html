@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit a Theory</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      color: #29243b;
+      background: #f8f6fb;
+      padding: 20px;
+    }
+    form {
+      max-width: 650px;
+      margin: auto;
+    }
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+    input, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 11px;
+      margin-top: 6px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      font: inherit;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    button {
+      margin-top: 22px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 6px;
+      background: #51436f;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    #message {
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <form id="theoryForm">
+    <h2>Submit a Theory</h2>
+
+    <label for="title">Theory Title</label>
+    <input id="title" required>
+
+    <label for="bookNumber">Book Number</label>
+    <input id="bookNumber" type="number" min="0.1" step="any"
+      placeholder="For example, 8.5 or 9.5" required>
+
+    <label for="explanation">Your Theory</label>
+    <textarea id="explanation" required></textarea>
+
+    <label for="evidence">Evidence</label>
+    <textarea id="evidence" required></textarea>
+
+    <label for="authorName">Contributor's Name</label>
+    <input id="authorName" required>
+
+    <p>Feel free to give yourself a name from the Lost Cities!</p>
+
+    <button id="submitButton" type="submit">Submit Theory</button>
+    <p id="message" role="status"></p>
+  </form>
+
+  <script>
+    const SUPABASE_URL =
+      "https://fchcdandezygrulnpgql.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_pZaRbEXObR5Ub79NB4brog_PX2MvHV_";
+
+    const form = document.getElementById("theoryForm");
+    const button = document.getElementById("submitButton");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      button.disabled = true;
+      message.textContent = "Submitting your theory...";
+
+      const bookNumber = Number(
+        document.getElementById("bookNumber").value
+      );
+
+      const payload = {
+        action: "submit_theory",
+        title: document.getElementById("title").value.trim(),
+        bookNumber,
+        explanation: document.getElementById("explanation").value.trim(),
+        evidence: document.getElementById("evidence").value.trim(),
+        authorName: document.getElementById("authorName").value.trim(),
+        spoilers: ""
+      };
+
+      try {
+        const response = await fetch(
+          SUPABASE_URL + "/functions/v1/community-manager",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + SUPABASE_KEY
+            },
+            body: JSON.stringify(payload)
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error("The submission could not be completed.");
+        }
+
+        form.reset();
+        message.textContent =
+          "Thank you for sharing your theory! Your contribution helps the Keeper community solve the mysteries of the Lost Cities!";
+      } catch (error) {
+        message.textContent =
+          "Sorry, something went wrong. Please try again later.";
+        console.error(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
